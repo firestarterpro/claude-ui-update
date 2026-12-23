@@ -25,7 +25,7 @@ The limit figures exist only on Pro and Max plans.
 
 ## Features and status
 
-The project was retired on 2026-12-01 (lifecycle RETIRE in the stacks-attacks registry): no new development. The code is kept for reference. Checked against the files on 2026-12-23; nothing was run.
+The project is active again since 2026-12-22 (lifecycle IMPROVE in the stacks-attacks registry). Current work is `ui-switcher`, which swaps Claude Code looks with `/ui`; it is not on `main` yet. The mods below were retired on 2026-12-01 and are kept but switched off. Checked against the files on 2026-12-23; nothing was run.
 
 | # | Feature | Status | Notes |
 | --- | --- | --- | --- |
