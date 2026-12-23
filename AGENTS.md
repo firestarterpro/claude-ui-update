@@ -6,5 +6,6 @@ Agent rules: follow [firestarterpro/stacks-attacks `AGENTS.md`](https://github.c
 ## This repo
 - Purpose: Mods for the Claude desktop app Code tab (plugin marketplace).
 - Default branch: `main`. Work on a branch and open a PR; ask before pushing to `main`.
-- Lifecycle: retired (registry `proj-claude-ui-update`). No new features; keep history and reusable ideas.
+- Lifecycle: IMPROVE, active again since 2026-12-22 (registry `proj-claude-ui-update`). Work is on `ui-switcher`, not on `main` yet. code-tab-hud and Pace Orb stay here, switched off; keep their history.
+- `ui-switcher` runs live from the local checkout: do not switch, clear or archive that worktree.
 - Handoffs: dated notes in `handoffs/`.
