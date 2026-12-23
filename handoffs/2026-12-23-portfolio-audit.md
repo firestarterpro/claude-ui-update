@@ -5,7 +5,7 @@
 - AGENTS: noted the retired lifecycle and the handoff folder.
 
 ## Open (owner)
-- The stacks-attacks registry says this repo was archived on GitHub on 2026-12-09. On 2026-12-23 GitHub shows it public and not archived.
+- The `ui-switcher` work is only on the PC, partly uncommitted. It is not on GitHub. The registry and GitHub agree that this repo is public and not archived.
 - README install steps would still install the mod from a public repo.
 
 ## Correction (same day)
