@@ -23,21 +23,36 @@ Everything sits in rows above the message box; nothing sits beside the chat unle
 
 The limit figures exist only on Pro and Max plans.
 
-## Status of the v1 plan
+## Features and status
 
-| # | Feature | Status |
-| --- | --- | --- |
-| 1 | Meter strip (context, cache, 5h, 7d) | ✅ |
-| 2 | Project chips | ✅ pin, hide, hide until active, chip count, `/jump`. Not possible: Alt+1..9 and Ctrl K (no global hotkeys), plain number keys (they would steal a digit typed into an empty message box), right-click menus, hover cards, rename, color, new chat, open in window |
-| 3 | Projects drawer | ✅ under the chips. Not possible: pushing the chat down from the top of the window, share of weekly use per project |
-| 4 | Activity line | ✅ |
-| 5 | Terminal row | ❌ not possible: the app's chat list does not say which chats are terminal sessions, and a mod cannot move or restyle the app's terminal panel |
-| 6 | Usage history | ✅ Not possible: use by project (the app does not report it) |
-| 7 | Pop-up alerts | ✅ "Chat needs you" is not possible (the app reports no such state); "another chat finished" stands in for it |
-| 8 | Window glow | ✅ |
-| 9 | Tray icon | Not part of the mod: a mod cannot draw in the Windows tray. A small separate Windows script is the only route; not built |
-| 10 | Effort picker | ✅ in the strip, not inside the message box. Works on models that report an effort level |
-| 11 | All chats list | ✅ Code tab chats only. Not possible: Chat tab and cloud chats, last line of each chat |
+The project was retired on 2026-12-01 (lifecycle RETIRE in the stacks-attacks registry): no new development. The code is kept for reference. Checked against the files on 2026-12-23; nothing was run.
+
+| # | Feature | Status | Notes |
+| --- | --- | --- | --- |
+| 1 | Meter strip (context, cache, 5h, 7d) | retired | Code complete |
+| 2 | Project chips | retired | Pin, hide, chip count, `/jump`. Not possible: Alt+1..9 and Ctrl K, plain number keys, right-click menus, hover cards, rename, color, new chat, open in window |
+| 3 | Projects drawer | retired | Under the chips. Not possible: pushing the chat down from the top, share of weekly use per project |
+| 4 | Activity line | retired | Code complete |
+| 5 | Terminal row | parked | Not possible: the app's chat list does not say which chats are terminal sessions |
+| 6 | Usage history | retired | Not possible: use by project |
+| 7 | Pop-up alerts | retired | "Another chat finished" stands in for "chat needs you" |
+| 8 | Window glow | retired | Code complete |
+| 9 | Always-visible display (Pace Orb, `orb/`) | retired | Built as a separate script in place of a tray icon |
+| 10 | Effort picker | retired | In the strip |
+| 11 | All chats list | retired | Code tab chats only |
+
+Known limit: the strip draws only while a chat's process is alive, and the desktop app evicts idle chats (`handoffs/2026-11-25-claude-ui-mod-not-drawing.md`). Project "Threads" chats have no place to draw.
+
+## Pace Orb
+
+`orb/pace-orb.ps1` (with `looks.ps1` and `effects.ps1`) is a Windows PowerShell 5.1 always-on-top gauge for the 5-hour and 7-day limits. It reads Observatory's `http://127.0.0.1:8766/api/limits` and, for chat context, local Claude Code transcripts.
+
+```
+powershell -NoProfile -ExecutionPolicy Bypass -File orb\pace-orb.ps1 -Install
+powershell -NoProfile -ExecutionPolicy Bypass -File orb\pace-orb.ps1 -Uninstall
+```
+
+`-Install` adds a startup shortcut; `-Uninstall` removes it and stops the orb.
 
 What the mod cannot know:
 
@@ -79,4 +94,4 @@ claude plugin validate ./plugins/code-tab-hud
 claude plugin test ./plugins/code-tab-hud
 ```
 
-Design notes and the feasibility map live in `firestarterpro/stacks-attacks`, `handoffs/2026-11-25-claude-ui-mod.md`.
+Design notes and the feasibility map: [handoffs/2026-11-25-claude-ui-mod.md](handoffs/2026-11-25-claude-ui-mod.md).

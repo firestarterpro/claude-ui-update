@@ -6,3 +6,5 @@ Agent rules: follow [firestarterpro/stacks-attacks `AGENTS.md`](https://github.c
 ## This repo
 - Purpose: Mods for the Claude desktop app Code tab (plugin marketplace).
 - Default branch: `main`. Work on a branch and open a PR; ask before pushing to `main`.
+- Lifecycle: retired (registry `proj-claude-ui-update`). No new features; keep history and reusable ideas.
+- Handoffs: dated notes in `handoffs/`.
