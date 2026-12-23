@@ -79,7 +79,7 @@ Statuses: Thinking, Needs you, Done (finished, unseen), Open (seen, nothing runn
 - Canvas: https://claude.ai/artifact/SjePqRAUghmFxZihM7uRMk (private; slug d068bfe1-101c-4689-85bf-7f2e89dae593; project/Main, Chips, Usage, Tray, Threads .dc.html).
 - Repo (PUBLIC, user's choice 2026-11-25): https://github.com/firestarterpro/claude-ui-update, local `C:\Templar Archives\Cybernetics Core\claude-ui-update`. It's a marketplace (`.claude-plugin/marketplace.json`) with mods under `plugins/`; first commit e53ac6d. Install: `claude plugin install code-tab-hud --marketplace firestarterpro/claude-ui-update`. Edit here from now on, not in dev-mods.
 - Mellow backlog note: `Robotics Facility\Mellow My Man\docs\plan\13-claude-ui-update-features.md` (uncommitted). Mellow already has ACC limit rings and chips; the note lists what to add in the redesign.
-- Old dev copy (session-scoped, hot-reloaded): `C:\Users\kcorn\.claude\dev-mods\9e4d74f8-af18-4db9-8484-e27fd76642ff\code-tab-hud\` (hooks/register.tsx, types/index.d.ts, test/hud.test.tsx). The folder is session-scoped dev space: copy it into a repo before sharing or installing elsewhere.
+- Old dev copy (session-scoped, hot-reloaded): `%USERPROFILE%\.claude\dev-mods\9e4d74f8-af18-4db9-8484-e27fd76642ff\code-tab-hud\` (hooks/register.tsx, types/index.d.ts, test/hud.test.tsx). The folder is session-scoped dev space: copy it into a repo before sharing or installing elsewhere.
 - Mod API types (this build): bundled plugin-authoring skill, `types/claude-code.d.ts` (28.5k lines; grep, never read whole).
 
 ## Constraints
