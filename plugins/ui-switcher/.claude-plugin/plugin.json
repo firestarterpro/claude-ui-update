@@ -1,0 +1,9 @@
+{
+  "name": "ui-switcher",
+  "version": "0.1.0",
+  "description": "Backgrounds for the Claude Code tab that show usage, switched with /ui: energy bars, living ocean, or plain. Usage pop-ups can be closed.",
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "firestarterpro"
+  }
+}

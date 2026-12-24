@@ -2,7 +2,33 @@
 
 Mods for the Claude desktop app's Code tab, built for a portrait monitor (about 1080 px wide). This repository is a plugin marketplace, so it can hold more mods as they come.
 
+## The UIs
+
+| UI | What it is | State | Turn it on |
+| --- | --- | --- | --- |
+| **Bars** | Neon cups behind the chat on pitch black: context, cache timer, cost, and one split cup for week and 5-hour. A cup that rises is poured. Agents are small workers | In use, being tuned | `/ui bars` |
+| **Ocean** | Living ocean behind the chat. Context adds creatures, limits darken the water | Works, art half done (Meta AI batches 1-2 of 4) | `/ui ocean` |
+| **Plain** | Navy colors only | Works | `/ui plain` |
+| **HUD** | Chat list, project chips, usage history in rows above the message box | Finished, off. Does not draw in project Threads | Install `code-tab-hud`, below |
+| **Pace Orb** | Floating desktop gauge outside Claude, fed by Observatory | Finished, off | `orb/pace-orb.ps1 -Install` |
+
+Switch with **`/ui`** in any Code tab chat: it shows a button for each background. `/ui demo` previews busy numbers for 30 seconds. The choice is saved, and other open chats follow within 15 seconds.
+
 ## Mods
+
+### ui-switcher (v0.1.0)
+
+Bars, Ocean and Plain, in `plugins/ui-switcher`. Needs Windows **Transparency effects** on.
+
+- **How solid the chat is**: `glass.opacity` for each UI in `hooks/uis.ts` (0 is clear, 1 is solid), and `blur` for how soft the picture is.
+- **How solid the text boxes are**: `BOX_SOLID` in `hooks/uis.ts` (now 0.96). Box colors and corners are in `boxes()` just below it.
+- **How clear the boxes turn while a bar pours**: `BOX_POURING` in the same file. Set it to `BOX_SOLID` to keep them still.
+- **How bright the cups and their lettering are**: `STRENGTH` and `WORDS` in `hooks/layout.ts`. The slime letters are in `hooks/slime.ts`.
+- **Where the cups stand**: `hooks/layout.ts`; `hooks/liquid.ts` repeats the numbers, so change both. Animals and jobs for agents are in `hooks/crew.ts`.
+- **Add a UI**: add a row to `UIS` in `hooks/uis.ts`, its id to `UiId` in `types/index.d.ts`, and its drawing to the `Backdrop` hook in `hooks/register.tsx`.
+- **Pop-ups**: at 50, 80, 90 and 95% of context or a limit. Close hides one for 2 hours, Quiet for 4.
+- **Ocean**: `/ui mix` brings new visitors. Seasonal art runs to 2027-04-30; a closable note appears from 2027-04-09.
+- **While it is being tuned**, it runs straight from this folder through `CLAUDE_CODE_PLUGIN_DIRS` in `~/.claude/settings.json`, so the branch checked out here must contain it.
 
 ### code-tab-hud (v1.0.0)
 
@@ -90,6 +116,8 @@ It sends nothing to the network.
 ## Develop
 
 ```
+claude plugin validate ./plugins/ui-switcher
+claude plugin test ./plugins/ui-switcher
 claude plugin validate ./plugins/code-tab-hud
 claude plugin test ./plugins/code-tab-hud
 ```

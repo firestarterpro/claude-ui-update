@@ -5,6 +5,11 @@
   },
   "plugins": [
     {
+      "name": "ui-switcher",
+      "source": "./plugins/ui-switcher",
+      "description": "Backgrounds that show usage, switched with /ui: energy bars, living ocean, or plain"
+    },
+    {
       "name": "code-tab-hud",
       "source": "./plugins/code-tab-hud",
       "description": "HUD for the Claude desktop Code tab: usage strip with pace, All chats list, project chips and drawer, activity line, usage history, effort picker, alerts and an edge tint"
